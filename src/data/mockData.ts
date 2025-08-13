@@ -180,9 +180,9 @@ export const mockUsers: User[] = [
     name: "محمد کریمی",
     email: "mohammad.karimi@company.ir",
     role: "viewer",
-    department: "مالی",
+    department: "کاربر عادی",
     lastActive: new Date(Date.now() - 86400000).toISOString(),
-    status: "inactive",
+    status: "active",
   },
   {
     id: "4",

@@ -17,6 +17,36 @@ import AlertList from "./components/Alerts/AlertList";
 import ReportsDashboard from "./components/Reports/ReportsDashboard";
 import UserManagement from "./components/Users/UserManagement";
 import SystemSettings from "./components/Settings/SystemSettings";
+import UserLogs from "./components/Logs/UserLogs";
+import { usePermissions } from "./hooks/usePermissions";
+
+// Protected Route Component with Permission Check
+const ProtectedRouteWithPermission: React.FC<{
+  children: React.ReactNode;
+  requiredRoute: string;
+}> = ({ children, requiredRoute }) => {
+  const { canAccessRoute } = usePermissions();
+  
+  if (!canAccessRoute(requiredRoute)) {
+    return (
+      <div className="min-h-screen animate-gradient flex items-center justify-center">
+        <div className="glass rounded-2xl p-8 text-center max-w-md">
+          <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m0 0v2m0-2h2m-2 0H10m2-5V9m0 0V7m0 2h2m-2 0H10" />
+            </svg>
+          </div>
+          <h3 className="text-2xl font-bold text-white mb-4">دسترسی محدود</h3>
+          <p className="text-lg text-gray-300">
+            شما اجازه دسترسی به این بخش را ندارید.
+          </p>
+        </div>
+      </div>
+    );
+  }
+  
+  return <>{children}</>;
+};
 
 function App() {
   return (
@@ -54,9 +84,11 @@ function App() {
               path="/policies"
               element={
                 <ProtectedRoute>
-                  <MainLayout>
-                    <PolicyList />
-                  </MainLayout>
+                  <ProtectedRouteWithPermission requiredRoute="/policies">
+                    <MainLayout>
+                      <PolicyList />
+                    </MainLayout>
+                  </ProtectedRouteWithPermission>
                 </ProtectedRoute>
               }
             />
@@ -65,9 +97,11 @@ function App() {
               path="/monitoring"
               element={
                 <ProtectedRoute>
-                  <MainLayout>
-                    <LiveMonitoring />
-                  </MainLayout>
+                  <ProtectedRouteWithPermission requiredRoute="/monitoring">
+                    <MainLayout>
+                      <LiveMonitoring />
+                    </MainLayout>
+                  </ProtectedRouteWithPermission>
                 </ProtectedRoute>
               }
             />
@@ -76,9 +110,11 @@ function App() {
               path="/alerts"
               element={
                 <ProtectedRoute>
-                  <MainLayout>
-                    <AlertList />
-                  </MainLayout>
+                  <ProtectedRouteWithPermission requiredRoute="/alerts">
+                    <MainLayout>
+                      <AlertList />
+                    </MainLayout>
+                  </ProtectedRouteWithPermission>
                 </ProtectedRoute>
               }
             />
@@ -87,9 +123,11 @@ function App() {
               path="/reports"
               element={
                 <ProtectedRoute>
-                  <MainLayout>
-                    <ReportsDashboard />
-                  </MainLayout>
+                  <ProtectedRouteWithPermission requiredRoute="/reports">
+                    <MainLayout>
+                      <ReportsDashboard />
+                    </MainLayout>
+                  </ProtectedRouteWithPermission>
                 </ProtectedRoute>
               }
             />
@@ -98,9 +136,24 @@ function App() {
               path="/users"
               element={
                 <ProtectedRoute>
-                  <MainLayout>
-                    <UserManagement />
-                  </MainLayout>
+                  <ProtectedRouteWithPermission requiredRoute="/users">
+                    <MainLayout>
+                      <UserManagement />
+                    </MainLayout>
+                  </ProtectedRouteWithPermission>
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/logs"
+              element={
+                <ProtectedRoute>
+                  <ProtectedRouteWithPermission requiredRoute="/logs">
+                    <MainLayout>
+                      <UserLogs />
+                    </MainLayout>
+                  </ProtectedRouteWithPermission>
                 </ProtectedRoute>
               }
             />
@@ -109,9 +162,11 @@ function App() {
               path="/settings"
               element={
                 <ProtectedRoute>
-                  <MainLayout>
-                    <SystemSettings />
-                  </MainLayout>
+                  <ProtectedRouteWithPermission requiredRoute="/settings">
+                    <MainLayout>
+                      <SystemSettings />
+                    </MainLayout>
+                  </ProtectedRouteWithPermission>
                 </ProtectedRoute>
               }
             />

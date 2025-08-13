@@ -43,8 +43,8 @@ const LoginPage: React.FC = () => {
 
   const demoAccounts = [
     { email: "admin@company.ir", role: "مدیر سیستم", password: "123456" },
-    { email: "analyst@company.ir", role: "تحلیلگر امنیت", password: "123456" },
-    { email: "viewer@company.ir", role: "مشاهده‌گر", password: "123456" },
+    { email: "analyst@company.ir", role: "مسئول رده", password: "123456" },
+    { email: "viewer@company.ir", role: "کاربر معمولی", password: "123456" },
   ];
 
   return (

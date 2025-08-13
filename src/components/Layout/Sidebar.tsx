@@ -10,8 +10,10 @@ import {
   Bell,
   Activity,
   LogOut,
+  FileText,
 } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
+import { usePermissions } from "../../hooks/usePermissions";
 
 interface SidebarProps {
   currentPage: string;
@@ -20,6 +22,7 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ currentPage, onLogout }) => {
   const { user, logout } = useAuth();
+  const { canAccessRoute } = usePermissions();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -45,8 +48,17 @@ const Sidebar: React.FC<SidebarProps> = ({ currentPage, onLogout }) => {
     { id: "alerts", label: "هشدارها", icon: AlertTriangle },
     { id: "reports", label: "گزارش‌ها", icon: FileSearch },
     { id: "users", label: "کاربران", icon: Users },
+    { id: "logs", label: "لاگ‌ها", icon: FileText },
     { id: "settings", label: "تنظیمات", icon: Settings },
   ];
+
+  const getRouteFromId = (id: string) => {
+    return id === "dashboard" ? "/" : `/${id}`;
+  };
+
+  const visibleMenuItems = menuItems.filter(item => 
+    canAccessRoute(getRouteFromId(item.id))
+  );
 
   return (
     <div className="w-64 sm:w-72 glass-dark h-screen flex flex-col relative overflow-hidden fixed right-0 top-0 z-30">
@@ -77,7 +89,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentPage, onLogout }) => {
 
       <nav className="flex-1 p-4 relative z-10">
         <ul className="space-y-2 sm:space-y-3">
-          {menuItems.map((item, index) => {
+          {visibleMenuItems.map((item, index) => {
             const Icon = item.icon;
             return (
               <li

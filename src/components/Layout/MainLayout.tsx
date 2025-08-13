@@ -31,6 +31,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         return "گزارش‌ها";
       case "/users":
         return "کاربران";
+      case "/logs":
+        return "لاگ‌ها";
       case "/settings":
         return "تنظیمات";
       default:
