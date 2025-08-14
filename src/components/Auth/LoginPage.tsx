@@ -8,20 +8,29 @@ import {
   Sparkles,
   AlertCircle,
 } from "lucide-react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
+import { usePermissions } from "../../hooks/usePermissions";
 
 const LoginPage: React.FC = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-  const { login, isLoading } = useAuth();
+  const { login, isLoading, user } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
 
-  // Get the intended destination or default to dashboard
-  const from = (location.state as any)?.from?.pathname || "/";
+  const getDefaultRoute = (userRole: string) => {
+    switch (userRole) {
+      case 'admin':
+      case 'analyst':
+        return '/dashboard';
+      case 'viewer':
+        return '/logs';
+      default:
+        return '/dashboard';
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,8 +45,13 @@ const LoginPage: React.FC = () => {
     if (!success) {
       setError("ایمیل یا رمز عبور اشتباه است");
     } else {
-      // Redirect to intended page or dashboard
-      navigate(from, { replace: true });
+      // Get user info after successful login
+      const savedUser = localStorage.getItem("dlp_user");
+      if (savedUser) {
+        const userData = JSON.parse(savedUser);
+        const defaultRoute = getDefaultRoute(userData.role);
+        navigate(defaultRoute, { replace: true });
+      }
     }
   };
 

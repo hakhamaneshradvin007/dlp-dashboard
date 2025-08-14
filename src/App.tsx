@@ -62,9 +62,11 @@ function App() {
               path="/"
               element={
                 <ProtectedRoute>
-                  <MainLayout>
-                    <Dashboard />
-                  </MainLayout>
+                  <ProtectedRouteWithPermission requiredRoute="/dashboard">
+                    <MainLayout>
+                      <Dashboard />
+                    </MainLayout>
+                  </ProtectedRouteWithPermission>
                 </ProtectedRoute>
               }
             />
@@ -73,9 +75,11 @@ function App() {
               path="/dashboard"
               element={
                 <ProtectedRoute>
-                  <MainLayout>
-                    <Dashboard />
-                  </MainLayout>
+                  <ProtectedRouteWithPermission requiredRoute="/dashboard">
+                    <MainLayout>
+                      <Dashboard />
+                    </MainLayout>
+                  </ProtectedRouteWithPermission>
                 </ProtectedRoute>
               }
             />
